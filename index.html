@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>획순 보기 (한자/히라가나/가타가나)</title>
+    <link
+      rel="icon"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%235cc8ff"/><path d="M18 22h28M18 32h20M18 42h28" stroke="white" stroke-width="6" stroke-linecap="round"/></svg>'
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1 class="title">획순 보기</h1>
+          <p class="subtitle">한자/히라가나/가타가나를 입력하면 GIF처럼 획순 애니메이션으로 보여줘요.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <form id="form" class="form">
+          <label class="label" for="text">문자 입력</label>
+          <div class="row">
+            <input
+              id="text"
+              name="text"
+              class="input"
+              placeholder="예: 書き順 / あア水"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="40"
+            />
+            <button class="button" type="submit">표시</button>
+          </div>
+
+          <div class="controls">
+            <label class="control">
+              <span>모드</span>
+              <select id="mode" class="select">
+                <option value="jp" selected>일본어(JP)</option>
+                <option value="cn">중국어(CN)</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>획 속도</span>
+              <input id="speed" type="range" min="0.4" max="2.5" value="1.0" step="0.1" />
+              <span id="speedValue" class="mono">1.0×</span>
+            </label>
+            <label class="control">
+              <span>획 간 지연</span>
+              <input id="gapMs" type="range" min="0" max="1000" value="60" step="10" />
+              <span id="gapMsValue" class="mono">60ms</span>
+            </label>
+            <label class="control">
+              <span>이징(Easing)</span>
+              <select id="easing" class="select">
+                <option value="linear" selected>Linear (일정하게)</option>
+                <option value="cubicOut">Cubic Out (자연스럽게)</option>
+                <option value="quadIn">Quad In (점점 빠르게)</option>
+                <option value="expoOut">Expo Out (빠르게 시작)</option>
+              </select>
+            </label>
+            <label class="control">
+              <input id="loop" type="checkbox" checked />
+              <span>반복</span>
+            </label>
+            <label class="control">
+              <input id="grid" type="checkbox" checked />
+              <span>격자 표시</span>
+            </label>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="results">
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          획 데이터 출처: <a href="https://github.com/KanjiVG/kanjivg" target="_blank" rel="noreferrer">KanjiVG</a>
+          (CC BY-SA 3.0)
+        </p>
+        <p class="muted">
+          중국어(CN) 모드 데이터: <a href="https://www.npmjs.com/package/hanzi-writer-data" target="_blank" rel="noreferrer">hanzi-writer-data</a>
+        </p>
+        <p class="muted">팁: 여러 글자를 입력하면 글자별로 카드가 생성됩니다.</p>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
+
